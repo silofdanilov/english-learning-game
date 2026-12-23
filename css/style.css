@@ -1,524 +1,192 @@
 /* ========================================
-   БАЗОВЫЕ СТИЛИ
+   DIALOGUE QUEST BATTLE STYLES
    ======================================== */
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+.battle-container {
+    background: linear-gradient(to bottom, #2c3e50 0%, #4ca1af 100%);
 }
 
-body {
-    font-family: 'Arial', sans-serif;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+.health-bars {
+    position: absolute;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
     display: flex;
-    justify-content: center;
+    justify-content: space-between;
     align-items: center;
-    min-height: 100vh;
+    z-index: 50;
+}
+
+.health-bar-container {
+    width: 40%;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.bar-label {
+    color: white;
+    font-weight: bold;
+    font-size: 14px;
+    text-shadow: 1px 1px 2px black;
+}
+
+.health-bar-bg {
+    width: 100%;
+    height: 25px;
+    background: #333;
+    border-radius: 15px;
+    border: 2px solid white;
     overflow: hidden;
-}
-
-.game-container {
-    width: 900px;
-    height: 600px;
-    background: linear-gradient(to bottom, #87CEEB 0%, #98D8C8 100%);
-    border-radius: 20px;
-    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
     position: relative;
-    overflow: hidden;
 }
 
-/* ========================================
-   НЕБО И ОБЛАКА
-   ======================================== */
-.sky {
+.health-bar-fill {
+    height: 100%;
+    transition: width 0.3s ease-out;
+}
+
+.player-hp { background: linear-gradient(90deg, #00b09b, #96c93d); }
+.enemy-hp { background: linear-gradient(90deg, #ff416c, #ff4b2b); }
+
+.hp-text {
+    color: white;
+    font-size: 12px;
+    text-align: right;
+    font-weight: bold;
+}
+
+.vs-badge {
+    font-size: 24px;
+    font-weight: 900;
+    color: #FFD93D;
+    text-shadow: 0 0 10px rgba(255, 217, 61, 0.8);
+}
+
+.arena {
     position: absolute;
+    bottom: 150px;
     width: 100%;
-    height: 40%;
-    background: linear-gradient(to bottom, #87CEEB 0%, #E0F6FF 100%);
+    height: 120px;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 50px;
+    align-items: flex-end;
 }
 
-.clouds {
-    position: absolute;
-    width: 100%;
-    height: 40%;
+.player-character {
+    transform: scaleX(1); /* Смотрит вправо */
 }
 
-.cloud {
-    position: absolute;
-    background: white;
-    border-radius: 100px;
-    opacity: 0.8;
-    animation: float 20s infinite linear;
+.enemy-character {
+    transform: scaleX(-1); /* Смотрит влево */
 }
 
-.cloud1 { width: 80px; height: 30px; top: 50px; left: 100px; }
-.cloud2 { width: 100px; height: 40px; top: 80px; left: 400px; animation-delay: -5s; }
-.cloud3 { width: 60px; height: 25px; top: 30px; left: 700px; animation-delay: -10s; }
-
-@keyframes float {
-    from { transform: translateX(0); }
-    to { transform: translateX(100px); }
-}
-
-/* ========================================
-   ЗЕМЛЯ И ДОРОГА
-   ======================================== */
-.ground {
-    position: absolute;
-    bottom: 0;
-    width: 100%;
-    height: 60%;
-    background: linear-gradient(to bottom, #90EE90 0%, #228B22 100%);
-}
-
-.path {
-    position: absolute;
-    bottom: 100px;
-    width: 100%;
-    height: 40px;
-    background: #8B4513;
-    border-radius: 20px;
-}
-
-/* ========================================
-   ПЕРСОНАЖ
-   ======================================== */
-.character {
-    position: absolute;
-    bottom: 120px;
-    left: 50px;
-    width: 60px;
-    height: 80px;
-    transition: left 1s ease-in-out;
-    z-index: 10;
-}
-
-.character-body {
-    width: 60px;
-    height: 80px;
-    background: linear-gradient(to bottom, #FF6B6B 0%, #C92A2A 100%);
-    border-radius: 30px 30px 10px 10px;
-    position: relative;
-    animation: walk 0.5s infinite;
-}
-
-@keyframes walk {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-5px); }
-}
-
-.character-head {
-    width: 40px;
-    height: 40px;
-    background: #FFD93D;
-    border-radius: 50%;
-    position: absolute;
-    top: -30px;
-    left: 10px;
-}
-
-.character-eye {
-    width: 8px;
-    height: 8px;
-    background: black;
-    border-radius: 50%;
-    position: absolute;
-    top: 12px;
-}
-
-.character-eye.left { left: 10px; }
-.character-eye.right { right: 10px; }
-
-.character-mouth {
-    width: 15px;
-    height: 8px;
-    border: 2px solid black;
-    border-top: none;
-    border-radius: 0 0 15px 15px;
-    position: absolute;
-    bottom: 8px;
-    left: 12px;
-}
-
-/* ========================================
-   ПРЕПЯТСТВИЯ
-   ======================================== */
-.obstacle {
-    position: absolute;
-    bottom: 110px;
+.enemy-body {
     width: 80px;
     height: 100px;
-    transition: all 0.5s ease;
-}
-
-.obstacle.disappeared {
-    opacity: 0;
-    transform: scale(0.5);
-}
-
-.door {
-    background: linear-gradient(to bottom, #8B4513 0%, #654321 100%);
-    border: 4px solid #654321;
-    border-radius: 10px;
+    background: linear-gradient(to bottom, #8e44ad, #2c3e50);
+    border-radius: 40px 40px 10px 10px;
     position: relative;
-    width: 100%;
-    height: 100%;
+    animation: enemyIdle 2s infinite ease-in-out;
+    box-shadow: 0 0 20px rgba(142, 68, 173, 0.6);
 }
 
-.door-handle {
-    width: 12px;
-    height: 12px;
-    background: #FFD700;
-    border-radius: 50%;
+@keyframes enemyIdle {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.enemy-eye {
     position: absolute;
-    right: 15px;
-    top: 50%;
-}
-
-.rock {
-    background: linear-gradient(135deg, #696969 0%, #2F4F4F 100%);
-    border-radius: 50% 50% 30% 30%;
-    box-shadow: inset -5px -5px 10px rgba(0,0,0,0.3);
-    width: 100%;
-    height: 100%;
-}
-
-.bridge {
-    background: linear-gradient(to bottom, #DEB887 0%, #D2691E 100%);
-    border: 3px solid #8B4513;
-    border-radius: 5px;
-    width: 100%;
-    height: 100%;
-}
-
-.word-bubble {
-    position: absolute;
-    top: -80px;
-    left: 50%;
-    transform: translateX(-50%);
-    background: white;
-    padding: 15px 25px;
-    border-radius: 20px;
-    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    top: 25px;
     font-size: 20px;
-    font-weight: bold;
-    color: #333;
-    white-space: nowrap;
 }
-
-.word-bubble::after {
-    content: '';
-    position: absolute;
-    bottom: -10px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 0;
-    height: 0;
-    border-left: 10px solid transparent;
-    border-right: 10px solid transparent;
-    border-top: 10px solid white;
-}
-
-/* ========================================
-   UI ПАНЕЛИ
-   ======================================== */
-.ui-panel {
-    position: absolute;
-    top: 20px;
-    left: 20px;
-    background: rgba(255,255,255,0.95);
-    padding: 20px;
-    border-radius: 15px;
-    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
-    z-index: 100;
-}
-
-.score {
-    font-size: 24px;
-    font-weight: bold;
-    color: #667eea;
-    margin-bottom: 10px;
-}
-
-.level {
-    font-size: 16px;
-    color: #666;
-    margin-bottom: 5px;
-}
-
-.hint-button, .sound-button {
-    position: absolute;
-    padding: 10px 20px;
-    background: rgba(255,255,255,0.9);
-    border: 2px solid #667eea;
-    border-radius: 10px;
-    cursor: pointer;
-    font-size: 16px;
-    z-index: 100;
-    transition: all 0.3s;
-}
-
-.hint-button {
-    top: 20px;
-    right: 20px;
-}
-
-.sound-button {
-    top: 70px;
-    right: 20px;
-}
-
-.hint-button:hover, .sound-button:hover {
-    background: #667eea;
-    color: white;
-}
-
-/* ========================================
-   ПАНЕЛЬ РЕЧИ
-   ======================================== */
-.speech-panel {
+.enemy-eye.left { left: 15px; }
+.enemy-eye.right { right: 15px; }
+.enemy-mouth {
     position: absolute;
     bottom: 20px;
     left: 50%;
     transform: translateX(-50%);
-    background: rgba(255,255,255,0.95);
-    padding: 20px 40px;
-    border-radius: 15px;
-    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
-    text-align: center;
-    z-index: 100;
+    font-size: 24px;
 }
 
-.mic-button {
-    width: 80px;
-    height: 80px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    border: none;
-    color: white;
-    font-size: 32px;
-    cursor: pointer;
-    transition: all 0.3s;
-    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
-}
-
-.mic-button:hover {
-    transform: scale(1.1);
-}
-
-.mic-button.listening {
-    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
-    animation: pulse 1s infinite;
-}
-
-@keyframes pulse {
-    0%, 100% { transform: scale(1); }
-    50% { transform: scale(1.05); }
-}
-
-.speech-text {
-    margin-top: 10px;
-    font-size: 18px;
-    color: #333;
-    min-height: 25px;
-}
-
-/* ========================================
-   ОБРАТНАЯ СВЯЗЬ
-   ======================================== */
-.feedback {
+/* Анимации снарядов */
+.projectile {
     position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    font-size: 48px;
+    bottom: 40px;
+    padding: 10px 20px;
+    background: white;
+    border: 3px solid #e74c3c;
+    border-radius: 20px;
     font-weight: bold;
-    opacity: 0;
-    transition: opacity 0.3s;
-    z-index: 200;
-    text-shadow: 0 0 20px rgba(0,0,0,0.5);
-    pointer-events: none;
+    font-size: 18px;
+    color: #2c3e50;
+    box-shadow: 0 0 15px rgba(231, 76, 60, 0.8);
+    z-index: 20;
 }
 
-.feedback.show {
-    opacity: 1;
+.projectile.word-attack {
+    animation: flyLeft 3s linear forwards;
 }
 
-.feedback.success { color: #00ff00; }
-.feedback.error { color: #ff0000; }
+@keyframes flyLeft {
+    from { left: 80%; }
+    to { left: 10%; }
+}
 
-/* ========================================
-   СТАРТОВЫЙ ЭКРАН
-   ======================================== */
-.start-screen, .win-screen {
+.projectile.block-attack {
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    border: 2px solid white;
+    border-radius: 8px;
+    animation: flyRight 0.8s ease-in forwards;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+}
+
+@keyframes flyRight {
+    from { left: 15%; transform: rotate(0deg); }
+    to { left: 75%; transform: rotate(360deg); }
+}
+
+/* Эффект получения урона */
+.damage-flash {
+    animation: flashRed 0.3s ease-in-out;
+}
+
+@keyframes flashRed {
+    0%, 100% { filter: none; }
+    50% { filter: brightness(0.5) sepia(1) hue-rotate(-50deg) saturate(5); }
+}
+
+.current-target {
+    font-size: 22px;
+    font-weight: bold;
+    color: #FFD93D;
+    margin-bottom: 10px;
+    min-height: 30px;
+    text-shadow: 0 0 10px rgba(0,0,0,0.8);
+}
+
+.battle-panel {
+    bottom: 30px;
+    width: 90%;
+    max-width: 500px;
+}
+
+.end-screen {
     position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(0,0,0,0.85);
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.9);
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
     z-index: 300;
-    padding: 20px;
-    overflow-y: auto;
-}
-
-.start-screen h1, .win-screen h1 {
-    color: white;
-    font-size: 48px;
-    margin-bottom: 10px;
-    text-shadow: 0 0 20px rgba(255,255,255,0.5);
-}
-
-.subtitle {
-    color: #FFD93D;
-    font-size: 22px;
-    margin-bottom: 20px;
-    font-style: italic;
-}
-
-.start-screen p, .win-screen p {
-    color: white;
-    font-size: 18px;
-    margin-bottom: 20px;
-    text-align: center;
-    max-width: 600px;
-}
-
-.class-selector {
-    margin-bottom: 20px;
-    text-align: center;
-}
-
-.class-selector label {
-    color: white;
-    font-size: 18px;
-    display: block;
-    margin-bottom: 10px;
-}
-
-.class-selector select {
-    padding: 12px 25px;
-    font-size: 18px;
-    border-radius: 10px;
-    border: 2px solid #667eea;
-    background: white;
-    cursor: pointer;
-    min-width: 400px;
-}
-
-.start-button {
-    padding: 15px 50px;
-    font-size: 24px;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    color: white;
-    border: none;
-    border-radius: 50px;
-    cursor: pointer;
-    transition: all 0.3s;
-    box-shadow: 0 5px 20px rgba(0,0,0,0.3);
-    margin-top: 20px;
-}
-
-.start-button:hover {
-    transform: scale(1.05);
-    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
-}
-
-.info-block {
-    background: rgba(255,255,255,0.1);
-    padding: 20px;
-    border-radius: 15px;
-    margin-top: 20px;
-    max-width: 600px;
     color: white;
 }
-
-.info-block h3 {
-    margin-bottom: 10px;
-    color: #FFD93D;
-}
-
-.info-block ul {
-    list-style: none;
-    padding-left: 0;
-}
-
-.info-block li {
-    padding: 5px 0;
-    padding-left: 25px;
-    position: relative;
-}
-
-.info-block li::before {
-    content: '✓';
-    position: absolute;
-    left: 0;
-    color: #00ff00;
-    font-weight: bold;
-}
-
-/* ========================================
-   ЭКРАН ПОБЕДЫ
-   ======================================== */
-.win-text {
-    font-size: 22px !important;
-    color: #FFD93D !important;
-}
-
-.stats {
-    display: flex;
-    gap: 30px;
-    margin: 20px 0;
-}
-
-.stat-item {
-    background: rgba(255,255,255,0.1);
-    padding: 20px 30px;
-    border-radius: 15px;
-    text-align: center;
-}
-
-.stat-value {
-    font-size: 36px;
-    color: #FFD93D;
-    font-weight: bold;
-}
-
-.stat-label {
-    color: white;
-    font-size: 16px;
-    margin-top: 5px;
-}
-
-/* ========================================
-   АДАПТИВНОСТЬ
-   ======================================== */
-@media (max-width: 950px) {
-    .game-container {
-        width: 100vw;
-        height: 100vh;
-        border-radius: 0;
-    }
-    
-    .class-selector select {
-        min-width: 300px;
-    }
-}
-
-.text-input-row {
-    display: flex; gap: 10px; margin-top: 14px; justify-content: center;
-}
-.text-input-row input {
-    padding: 10px 14px; font-size: 16px; border: 2px solid #667eea;
-    border-radius: 10px; width: 280px; outline: none;
-}
-.text-input-row input:focus { border-color: #764ba2; }
-.text-input-row button {
-    padding: 10px 18px; font-size: 16px; border: none; border-radius: 10px;
-    background: linear-gradient(135deg, #667eea, #764ba2); color: #fff; cursor: pointer;
-}
-.text-input-row button:hover { transform: scale(1.05); }
