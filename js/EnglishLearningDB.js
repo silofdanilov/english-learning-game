@@ -1,16 +1,14 @@
 /**
- * Класс для работы с базой данных английских слов
+ * Класс для работы с базой данных английских слов и картами
  * Охватывает программу 2-11 классов по федеральной программе
  */
 class EnglishLearningDB {
     constructor() {
         this.data = null;
+        this.maps = null;
         this.initialized = false;
     }
 
-    /**
-     * Инициализация базы данных из JSON
-     */
     async init(jsonData) {
         try {
             if (typeof jsonData === 'string') {
@@ -27,9 +25,6 @@ class EnglishLearningDB {
         }
     }
 
-    /**
-     * Загрузка БД из файла
-     */
     async loadFromFile(path = 'data/english_db.json') {
         try {
             const response = await fetch(path);
@@ -41,9 +36,33 @@ class EnglishLearningDB {
         }
     }
 
-    /**
-     * Получить список всех классов
-     */
+    async loadMapsFromFile(path = 'data/maps.json') {
+        try {
+            const response = await fetch(path);
+            this.maps = await response.json();
+            console.log('✅ Карты загружены:', Object.keys(this.maps).length, 'классов');
+            return true;
+        } catch (error) {
+            console.error('❌ Ошибка загрузки карт:', error);
+            return false;
+        }
+    }
+
+    getMap(classNum, quarter, sublevelId = 0) {
+        if (!this.maps) return null;
+        const classMap = this.maps[classNum];
+        if (!classMap) return null;
+        const quarterMap = classMap.quarters[quarter];
+        if (!quarterMap) return null;
+        const sublevel = quarterMap.sublevels.find(s => s.id === sublevelId);
+        if (!sublevel) return null;
+        return {
+            theme: classMap.theme,
+            themeConfig: classMap.themes[classMap.theme],
+            layout: sublevel.layout
+        };
+    }
+
     getClasses() {
         if (!this.initialized) return [];
         return Object.keys(this.data.classes).map(classNum => ({
@@ -53,9 +72,6 @@ class EnglishLearningDB {
         }));
     }
 
-    /**
-     * Получить информацию о классе
-     */
     getClassInfo(classNumber) {
         if (!this.initialized) return null;
         const classData = this.data.classes[classNumber];
@@ -68,9 +84,6 @@ class EnglishLearningDB {
         };
     }
 
-    /**
-     * Получить информацию о четверти
-     */
     getQuarterInfo(classNumber, quarterNumber) {
         if (!this.initialized) return null;
         const quarterData = this.data.classes[classNumber]?.quarters[quarterNumber];
@@ -83,9 +96,6 @@ class EnglishLearningDB {
         };
     }
 
-    /**
-     * Получить все слова из четверти
-     */
     getWordsByQuarter(classNumber, quarterNumber) {
         if (!this.initialized) return [];
         const quarterData = this.data.classes[classNumber]?.quarters[quarterNumber];
@@ -93,9 +103,6 @@ class EnglishLearningDB {
         return quarterData.words;
     }
 
-    /**
-     * Получить слово по ID
-     */
     getWordById(wordId) {
         if (!this.initialized) return null;
         for (const classNum in this.data.classes) {
@@ -109,19 +116,12 @@ class EnglishLearningDB {
         return null;
     }
 
-    /**
-     * Получить случайное слово из четверти
-     */
     getRandomWord(classNumber, quarterNumber) {
         const words = this.getWordsByQuarter(classNumber, quarterNumber);
         if (words.length === 0) return null;
-        const randomIndex = Math.floor(Math.random() * words.length);
-        return words[randomIndex];
+        return words[Math.floor(Math.random() * words.length)];
     }
 
-    /**
-     * Получить несколько случайных слов
-     */
     getRandomWords(classNumber, quarterNumber, count = 5) {
         const words = this.getWordsByQuarter(classNumber, quarterNumber);
         if (words.length === 0) return [];
@@ -129,33 +129,21 @@ class EnglishLearningDB {
         return shuffled.slice(0, Math.min(count, words.length));
     }
 
-    /**
-     * Получить слова по категории
-     */
     getWordsByCategory(classNumber, quarterNumber, category) {
         const words = this.getWordsByQuarter(classNumber, quarterNumber);
         return words.filter(word => word.category === category);
     }
 
-    /**
-     * Получить слова по уровню сложности
-     */
     getWordsByDifficulty(classNumber, quarterNumber, difficulty) {
         const words = this.getWordsByQuarter(classNumber, quarterNumber);
         return words.filter(word => word.difficulty === difficulty);
     }
 
-    /**
-     * Получить все уникальные категории в четверти
-     */
     getCategories(classNumber, quarterNumber) {
         const words = this.getWordsByQuarter(classNumber, quarterNumber);
         return [...new Set(words.map(word => word.category))];
     }
 
-    /**
-     * Создать задание с выбором ответа
-     */
     createMultipleChoiceQuestion(classNumber, quarterNumber) {
         const words = this.getWordsByQuarter(classNumber, quarterNumber);
         if (words.length < 4) return null;
@@ -173,9 +161,6 @@ class EnglishLearningDB {
         };
     }
 
-    /**
-     * Создать задание для ввода слова
-     */
     createInputQuestion(classNumber, quarterNumber) {
         const word = this.getRandomWord(classNumber, quarterNumber);
         if (!word) return null;
@@ -187,9 +172,6 @@ class EnglishLearningDB {
         };
     }
 
-    /**
-     * Создать задание для распознавания речи
-     */
     createSpeechQuestion(classNumber, quarterNumber) {
         const word = this.getRandomWord(classNumber, quarterNumber);
         if (!word) return null;
@@ -201,33 +183,19 @@ class EnglishLearningDB {
         };
     }
 
-    /**
-     * Создать задание "найди пару"
-     */
     createMatchingGame(classNumber, quarterNumber, pairCount = 5) {
         const words = this.getRandomWords(classNumber, quarterNumber, pairCount);
         if (words.length < pairCount) return null;
-        const englishWords = words.map(w => ({
-            id: w.id, text: w.english, type: 'english'
-        }));
-        const russianWords = words.map(w => ({
-            id: w.id, text: w.translation, type: 'russian'
-        })).sort(() => 0.5 - Math.random());
+        const englishWords = words.map(w => ({ id: w.id, text: w.english, type: 'english' }));
+        const russianWords = words.map(w => ({ id: w.id, text: w.translation, type: 'russian' })).sort(() => 0.5 - Math.random());
         return {
             type: 'matching',
             leftColumn: englishWords,
             rightColumn: russianWords,
-            correctPairs: words.map(w => ({
-                english: w.english,
-                russian: w.translation,
-                id: w.id
-            }))
+            correctPairs: words.map(w => ({ english: w.english, russian: w.translation, id: w.id }))
         };
     }
 
-    /**
-     * Получить статистику по классу
-     */
     getClassStatistics(classNumber) {
         if (!this.initialized) return null;
         const classData = this.data.classes[classNumber];
@@ -244,9 +212,6 @@ class EnglishLearningDB {
         return stats;
     }
 
-    /**
-     * Поиск слов по ключевому слову
-     */
     searchWords(classNumber, query) {
         if (!this.initialized) return [];
         const classData = this.data.classes[classNumber];
@@ -273,8 +238,8 @@ class EnglishLearningDB {
     }
 }
 
-// Создание глобального экземпляра
 const englishDB = new EnglishLearningDB();
+
 if (typeof module !== 'undefined' && module.exports) {
     module.exports = { EnglishLearningDB, englishDB };
 }

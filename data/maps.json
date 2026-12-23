@@ -1,0 +1,139 @@
+{
+  "2": {
+    "className": "2 класс",
+    "theme": "school",
+    "themes": {
+      "school": {
+        "skyGradient": ["#87CEEB", "#E0F6FF"],
+        "groundColor": "#8B4513",
+        "platformColor": "#4CAF50",
+        "barrierColor": "#9E9E9E",
+        "decorationType": "clouds"
+      }
+    },
+    "quarters": {
+      "1": {
+        "sublevels": [
+          {
+            "id": 0,
+            "name": "Ознакомление",
+            "type": "barriers",
+            "layout": {
+              "startX": 100,
+              "firstBarrierX": 450,
+              "barrierSpacing": 420,
+              "finishOffset": 280,
+              "platformPattern": [
+                {"dx": -140, "dy": -110, "w": 110, "h": 20},
+                {"dx": 140, "dy": -170, "w": 100, "h": 20}
+              ],
+              "decorationSpacing": 320
+            }
+          },
+          {
+            "id": 1,
+            "name": "Противники",
+            "type": "enemies",
+            "layout": {
+              "width": 3000,
+              "arenaLeft": 800,
+              "arenaRight": 2200
+            }
+          }
+        ]
+      },
+      "2": {
+        "sublevels": [
+          {
+            "id": 0,
+            "name": "Ознакомление",
+            "type": "barriers",
+            "layout": {
+              "startX": 100,
+              "firstBarrierX": 450,
+              "barrierSpacing": 460,
+              "finishOffset": 300,
+              "platformPattern": [
+                {"dx": -160, "dy": -150, "w": 130, "h": 20},
+                {"dx": 160, "dy": -220, "w": 110, "h": 20},
+                {"dx": 0, "dy": -280, "w": 90, "h": 20}
+              ],
+              "decorationSpacing": 280
+            }
+          },
+          {
+            "id": 1,
+            "name": "Противники",
+            "type": "enemies",
+            "layout": {
+              "width": 3000,
+              "arenaLeft": 800,
+              "arenaRight": 2200
+            }
+          }
+        ]
+      },
+      "3": {
+        "sublevels": [
+          {
+            "id": 0,
+            "name": "Ознакомление",
+            "type": "barriers",
+            "layout": {
+              "startX": 100,
+              "firstBarrierX": 480,
+              "barrierSpacing": 440,
+              "finishOffset": 290,
+              "platformPattern": [
+                {"dx": -150, "dy": -130, "w": 120, "h": 20},
+                {"dx": 150, "dy": -130, "w": 120, "h": 20}
+              ],
+              "decorationSpacing": 350
+            }
+          },
+          {
+            "id": 1,
+            "name": "Противники",
+            "type": "enemies",
+            "layout": {
+              "width": 3000,
+              "arenaLeft": 800,
+              "arenaRight": 2200
+            }
+          }
+        ]
+      },
+      "4": {
+        "sublevels": [
+          {
+            "id": 0,
+            "name": "Ознакомление",
+            "type": "barriers",
+            "layout": {
+              "startX": 100,
+              "firstBarrierX": 450,
+              "barrierSpacing": 480,
+              "finishOffset": 320,
+              "platformPattern": [
+                {"dx": -170, "dy": -120, "w": 100, "h": 20},
+                {"dx": 0, "dy": -200, "w": 110, "h": 20},
+                {"dx": 170, "dy": -120, "w": 100, "h": 20}
+              ],
+              "decorationSpacing": 300
+            }
+          },
+          {
+            "id": 1,
+            "name": "Противники",
+            "type": "enemies",
+            "layout": {
+              "width": 3000,
+              "arenaLeft": 800,
+              "arenaRight": 2200
+            }
+          }
+        ]
+      }
+    }
+  }
+}
